@@ -3,13 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sets & Subsets · Interactive Quiz</title>
+  <title>Sets & Subsets · Types of Sets Quiz</title>
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
 
     body {
       background: #f0f5fe;
@@ -22,7 +18,7 @@
     }
 
     .quiz-container {
-      max-width: 900px;
+      max-width: 920px;
       width: 100%;
       background: white;
       border-radius: 32px;
@@ -32,19 +28,11 @@
     }
 
     @media (max-width: 600px) {
-      body {
-        padding: 1rem 0.75rem;
-      }
-      .quiz-container {
-        padding: 1.8rem 1.5rem;
-        border-radius: 24px;
-      }
-      h1 {
-        font-size: 2rem !important;
-      }
+      body { padding: 1rem 0.75rem; }
+      .quiz-container { padding: 1.8rem 1.5rem; border-radius: 24px; }
+      h1 { font-size: 2rem !important; }
     }
 
-    /* header */
     .quiz-header {
       margin-bottom: 2.2rem;
       border-bottom: 3px solid #d0e2ff;
@@ -76,7 +64,6 @@
       letter-spacing: 0.02em;
     }
 
-    /* sections */
     .section-title {
       font-size: 1.6rem;
       font-weight: 650;
@@ -102,7 +89,6 @@
       border-radius: 10px;
     }
 
-    /* question cards */
     .question {
       background: #f9fbfe;
       border: 1px solid #e2e8f0;
@@ -112,9 +98,7 @@
       transition: 0.15s ease;
     }
 
-    .question:hover {
-      border-color: #b9d0f0;
-    }
+    .question:hover { border-color: #b9d0f0; }
 
     .q-text {
       font-weight: 550;
@@ -134,7 +118,6 @@
       margin-right: 0.6rem;
     }
 
-    /* options */
     .options {
       display: flex;
       flex-direction: column;
@@ -153,9 +136,7 @@
       transition: background 0.1s;
     }
 
-    .option:hover {
-      background: #eef4ff;
-    }
+    .option:hover { background: #eef4ff; }
 
     .option input[type="radio"] {
       margin-top: 0.25rem;
@@ -166,42 +147,8 @@
       cursor: pointer;
     }
 
-    .option label {
-      cursor: pointer;
-      flex: 1;
-    }
+    .option label { cursor: pointer; flex: 1; }
 
-    /* True/False */
-    .tf-group {
-      display: flex;
-      gap: 2rem;
-      padding-left: 0.4rem;
-    }
-
-    .tf-group .option {
-      flex: 0 0 auto;
-    }
-
-    /* identification input */
-    .fill-input {
-      width: 100%;
-      max-width: 320px;
-      padding: 0.7rem 1rem;
-      border: 2px solid #cbd5e1;
-      border-radius: 14px;
-      font-size: 1rem;
-      font-family: inherit;
-      background: white;
-      transition: border 0.15s;
-    }
-
-    .fill-input:focus {
-      outline: none;
-      border-color: #2563eb;
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
-    }
-
-    /* math inline */
     .math {
       font-family: 'Cambria', 'Times New Roman', 'Latin Modern Math', serif;
       background: #eef4ff;
@@ -213,7 +160,6 @@
       white-space: nowrap;
     }
 
-    /* buttons */
     .btn {
       border: none;
       font-family: inherit;
@@ -243,10 +189,7 @@
       border: 2px solid #cbdffa;
     }
 
-    .btn-secondary:hover {
-      background: #f0f7ff;
-      border-color: #2563eb;
-    }
+    .btn-secondary:hover { background: #f0f7ff; border-color: #2563eb; }
 
     .action-bar {
       display: flex;
@@ -265,7 +208,6 @@
       color: #0b2b5c;
     }
 
-    /* result panel */
     .result-panel {
       margin-top: 2.2rem;
       background: #f0f7ff;
@@ -276,19 +218,11 @@
       animation: fadeIn 0.35s ease;
     }
 
-    .result-panel.show {
-      display: block;
-    }
+    .result-panel.show { display: block; }
 
     @keyframes fadeIn {
-      from {
-        opacity: 0;
-        transform: translateY(10px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .result-header {
@@ -313,11 +247,7 @@
       line-height: 1;
     }
 
-    .big-score span {
-      font-size: 1.2rem;
-      font-weight: 500;
-      color: #475569;
-    }
+    .big-score span { font-size: 1.2rem; font-weight: 500; color: #475569; }
 
     .stats-grid {
       display: grid;
@@ -349,21 +279,13 @@
       line-height: 1.3;
     }
 
-    .stat-card .value.green {
-      color: #0f7b4b;
-    }
-
-    .stat-card .value.red {
-      color: #b91c1c;
-    }
-
-    .stat-card .value.amber {
-      color: #b45309;
-    }
+    .stat-card .value.green { color: #0f7b4b; }
+    .stat-card .value.red { color: #b91c1c; }
+    .stat-card .value.amber { color: #b45309; }
 
     .review-list {
       margin-top: 1.8rem;
-      max-height: 340px;
+      max-height: 360px;
       overflow-y: auto;
       padding-right: 0.5rem;
       border-top: 1px solid #dbe7f5;
@@ -375,14 +297,12 @@
       flex-wrap: wrap;
       align-items: baseline;
       gap: 0.4rem 0.8rem;
-      padding: 0.5rem 0.7rem;
+      padding: 0.55rem 0.7rem;
       border-bottom: 1px solid #e9eff8;
       font-size: 0.95rem;
     }
 
-    .review-item:last-child {
-      border-bottom: none;
-    }
+    .review-item:last-child { border-bottom: none; }
 
     .review-item .q-id {
       font-weight: 700;
@@ -396,35 +316,16 @@
       font-size: 0.85rem;
       padding: 0.1rem 0.7rem;
       border-radius: 30px;
+      white-space: nowrap;
     }
 
-    .status.correct {
-      background: #d1fae5;
-      color: #065f46;
-    }
+    .status.correct { background: #d1fae5; color: #065f46; }
+    .status.incorrect { background: #fee2e2; color: #991b1b; }
+    .status.unanswered { background: #f1f5f9; color: #475569; }
 
-    .status.incorrect {
-      background: #fee2e2;
-      color: #991b1b;
-    }
+    .review-item .your-answer { font-size: 0.9rem; color: #334155; }
+    .review-item .your-answer em { font-style: normal; font-weight: 600; color: #0b2b5c; }
 
-    .status.unanswered {
-      background: #f1f5f9;
-      color: #475569;
-    }
-
-    .review-item .your-answer {
-      font-size: 0.9rem;
-      color: #334155;
-    }
-
-    .review-item .your-answer em {
-      font-style: normal;
-      font-weight: 600;
-      color: #0b2b5c;
-    }
-
-    /* feedback highlight after submit */
     .question.correct-highlight {
       border-left: 6px solid #0f7b4b;
       background: #f0fdf4;
@@ -447,272 +348,298 @@
       font-weight: 500;
     }
 
-    .correct-answer-note.incorrect {
-      color: #b91c1c;
-    }
+    .correct-answer-note.incorrect { color: #b91c1c; }
+    .correct-answer-note.unanswered { color: #64748b; }
 
-    .correct-answer-note.unanswered {
-      color: #64748b;
-    }
-
-    .hidden {
-      display: none !important;
-    }
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
 <div class="quiz-container" id="quizApp">
 
-  <!-- header -->
   <div class="quiz-header">
-    <div class="badge">📘 QUIZ · SETS &amp; SUBSETS</div>
-    <h1>Sets &amp; Subsets</h1>
-    <div class="subhead">25 items · Elements · Notation · Kinds of Sets · Cardinality · Relationships</div>
+    <div class="badge">📘 QUIZ · TYPES OF SETS</div>
+    <h1>Identify the Type of Set</h1>
+    <div class="subhead">25 items · Choose the type of set that matches each description</div>
   </div>
 
-  <!-- form -->
   <form id="quizForm" novalidate>
 
-    <!-- ===== PART I ===== -->
-    <div class="section-title"><span class="num">I</span> Multiple Choice <span style="font-size:1rem;font-weight:400;color:#475569;margin-left:0.5rem;">(1 point each)</span></div>
-
-    <!-- Q1 -->
+    <!-- 1 -->
     <div class="question" data-q="1">
-      <div class="q-text"><span class="q-num">1</span> Which symbol means “is an element of”?</div>
+      <div class="q-text"><span class="q-num">1</span> <span class="math">A = {1, 2, 3, 4, 5}</span></div>
       <div class="options">
-        <label class="option"><input type="radio" name="q1" value="A"> A. <span class="math">∉</span></label>
-        <label class="option"><input type="radio" name="q1" value="B"> B. <span class="math">⊆</span></label>
-        <label class="option"><input type="radio" name="q1" value="C"> C. <span class="math">∈</span></label>
-        <label class="option"><input type="radio" name="q1" value="D"> D. <span class="math">∅</span></label>
+        <label class="option"><input type="radio" name="q1" value="Finite"> Finite set</label>
+        <label class="option"><input type="radio" name="q1" value="Infinite"> Infinite set</label>
+        <label class="option"><input type="radio" name="q1" value="Empty"> Empty set</label>
+        <label class="option"><input type="radio" name="q1" value="Singleton"> Singleton set</label>
       </div>
     </div>
 
-    <!-- Q2 -->
+    <!-- 2 -->
     <div class="question" data-q="2">
-      <div class="q-text"><span class="q-num">2</span> What is the cardinality of the set <span class="math">A = {2, 4, 6, 8}</span>?</div>
+      <div class="q-text"><span class="q-num">2</span> <span class="math">B = {x | x is a natural number greater than 10}</span></div>
       <div class="options">
-        <label class="option"><input type="radio" name="q2" value="A"> A. 2</label>
-        <label class="option"><input type="radio" name="q2" value="B"> B. 4</label>
-        <label class="option"><input type="radio" name="q2" value="C"> C. 6</label>
-        <label class="option"><input type="radio" name="q2" value="D"> D. 8</label>
+        <label class="option"><input type="radio" name="q2" value="Finite"> Finite set</label>
+        <label class="option"><input type="radio" name="q2" value="Infinite"> Infinite set</label>
+        <label class="option"><input type="radio" name="q2" value="Empty"> Empty set</label>
+        <label class="option"><input type="radio" name="q2" value="Singleton"> Singleton set</label>
       </div>
     </div>
 
-    <!-- Q3 -->
+    <!-- 3 -->
     <div class="question" data-q="3">
-      <div class="q-text"><span class="q-num">3</span> Which of the following is an empty set?</div>
+      <div class="q-text"><span class="q-num">3</span> <span class="math">C = {x | x is a positive integer less than 0}</span></div>
       <div class="options">
-        <label class="option"><input type="radio" name="q3" value="A"> A. <span class="math">{0}</span></label>
-        <label class="option"><input type="radio" name="q3" value="B"> B. <span class="math">{∅}</span></label>
-        <label class="option"><input type="radio" name="q3" value="C"> C. <span class="math">{x | x is a positive integer &lt; 0}</span></label>
-        <label class="option"><input type="radio" name="q3" value="D"> D. <span class="math">{1, 2, 3}</span></label>
+        <label class="option"><input type="radio" name="q3" value="Finite"> Finite set</label>
+        <label class="option"><input type="radio" name="q3" value="Infinite"> Infinite set</label>
+        <label class="option"><input type="radio" name="q3" value="Empty"> Empty set</label>
+        <label class="option"><input type="radio" name="q3" value="Singleton"> Singleton set</label>
       </div>
     </div>
 
-    <!-- Q4 -->
+    <!-- 4 -->
     <div class="question" data-q="4">
-      <div class="q-text"><span class="q-num">4</span> The set <span class="math">{a, e, i, o, u}</span> is an example of a:</div>
+      <div class="q-text"><span class="q-num">4</span> <span class="math">D = {7}</span></div>
       <div class="options">
-        <label class="option"><input type="radio" name="q4" value="A"> A. Finite set</label>
-        <label class="option"><input type="radio" name="q4" value="B"> B. Infinite set</label>
-        <label class="option"><input type="radio" name="q4" value="C"> C. Empty set</label>
-        <label class="option"><input type="radio" name="q4" value="D"> D. Universal set</label>
+        <label class="option"><input type="radio" name="q4" value="Finite"> Finite set</label>
+        <label class="option"><input type="radio" name="q4" value="Infinite"> Infinite set</label>
+        <label class="option"><input type="radio" name="q4" value="Empty"> Empty set</label>
+        <label class="option"><input type="radio" name="q4" value="Singleton"> Singleton set</label>
       </div>
     </div>
 
-    <!-- Q5 -->
+    <!-- 5 -->
     <div class="question" data-q="5">
-      <div class="q-text"><span class="q-num">5</span> Which of the following is a singleton set?</div>
+      <div class="q-text"><span class="q-num">5</span> <span class="math">E = {2, 4, 6, 8, …}</span> (all even numbers)</div>
       <div class="options">
-        <label class="option"><input type="radio" name="q5" value="A"> A. <span class="math">{1, 2}</span></label>
-        <label class="option"><input type="radio" name="q5" value="B"> B. <span class="math">{7}</span></label>
-        <label class="option"><input type="radio" name="q5" value="C"> C. <span class="math">{}</span></label>
-        <label class="option"><input type="radio" name="q5" value="D"> D. <span class="math">{0, 1}</span></label>
+        <label class="option"><input type="radio" name="q5" value="Finite"> Finite set</label>
+        <label class="option"><input type="radio" name="q5" value="Infinite"> Infinite set</label>
+        <label class="option"><input type="radio" name="q5" value="Empty"> Empty set</label>
+        <label class="option"><input type="radio" name="q5" value="Singleton"> Singleton set</label>
       </div>
     </div>
 
-    <!-- Q6 -->
+    <!-- 6 -->
     <div class="question" data-q="6">
-      <div class="q-text"><span class="q-num">6</span> If <span class="math">A = {1, 2, 3}</span> and <span class="math">B = {1, 2, 3, 4, 5}</span>, which statement is TRUE?</div>
+      <div class="q-text"><span class="q-num">6</span> <span class="math">F = {x | x is a letter in the word "book"}</span></div>
       <div class="options">
-        <label class="option"><input type="radio" name="q6" value="A"> A. <span class="math">B ⊂ A</span></label>
-        <label class="option"><input type="radio" name="q6" value="B"> B. <span class="math">A ⊂ B</span></label>
-        <label class="option"><input type="radio" name="q6" value="C"> C. <span class="math">A = B</span></label>
-        <label class="option"><input type="radio" name="q6" value="D"> D. <span class="math">A ∩ B = ∅</span></label>
+        <label class="option"><input type="radio" name="q6" value="Finite"> Finite set</label>
+        <label class="option"><input type="radio" name="q6" value="Infinite"> Infinite set</label>
+        <label class="option"><input type="radio" name="q6" value="Empty"> Empty set</label>
+        <label class="option"><input type="radio" name="q6" value="Singleton"> Singleton set</label>
       </div>
     </div>
 
-    <!-- Q7 -->
+    <!-- 7 -->
     <div class="question" data-q="7">
-      <div class="q-text"><span class="q-num">7</span> Two sets with the same number of elements are called:</div>
+      <div class="q-text"><span class="q-num">7</span> <span class="math">G = {0}</span></div>
       <div class="options">
-        <label class="option"><input type="radio" name="q7" value="A"> A. Equal sets</label>
-        <label class="option"><input type="radio" name="q7" value="B"> B. Disjoint sets</label>
-        <label class="option"><input type="radio" name="q7" value="C"> C. Equivalent sets</label>
-        <label class="option"><input type="radio" name="q7" value="D"> D. Subsets</label>
+        <label class="option"><input type="radio" name="q7" value="Finite"> Finite set</label>
+        <label class="option"><input type="radio" name="q7" value="Infinite"> Infinite set</label>
+        <label class="option"><input type="radio" name="q7" value="Empty"> Empty set</label>
+        <label class="option"><input type="radio" name="q7" value="Singleton"> Singleton set</label>
       </div>
     </div>
 
-    <!-- Q8 -->
+    <!-- 8 -->
     <div class="question" data-q="8">
-      <div class="q-text"><span class="q-num">8</span> What is the notation for the cardinality of set <span class="math">A</span>?</div>
+      <div class="q-text"><span class="q-num">8</span> <span class="math">H = {1, 2, 3}</span> and <span class="math">I = {3, 2, 1}</span></div>
       <div class="options">
-        <label class="option"><input type="radio" name="q8" value="A"> A. <span class="math">A′</span></label>
-        <label class="option"><input type="radio" name="q8" value="B"> B. <span class="math">n(A)</span> or <span class="math">|A|</span></label>
-        <label class="option"><input type="radio" name="q8" value="C"> C. <span class="math">∅(A)</span></label>
-        <label class="option"><input type="radio" name="q8" value="D"> D. <span class="math">U(A)</span></label>
+        <label class="option"><input type="radio" name="q8" value="Equal"> Equal sets</label>
+        <label class="option"><input type="radio" name="q8" value="Equivalent"> Equivalent sets</label>
+        <label class="option"><input type="radio" name="q8" value="Disjoint"> Disjoint sets</label>
+        <label class="option"><input type="radio" name="q8" value="Subset"> Subsets</label>
       </div>
     </div>
 
-    <!-- Q9 -->
+    <!-- 9 -->
     <div class="question" data-q="9">
-      <div class="q-text"><span class="q-num">9</span> The set <span class="math">ℕ = {1, 2, 3, …}</span> is an example of a(n):</div>
+      <div class="q-text"><span class="q-num">9</span> <span class="math">J = {a, b, c}</span> and <span class="math">K = {1, 2, 3}</span></div>
       <div class="options">
-        <label class="option"><input type="radio" name="q9" value="A"> A. Finite set</label>
-        <label class="option"><input type="radio" name="q9" value="B"> B. Empty set</label>
-        <label class="option"><input type="radio" name="q9" value="C"> C. Infinite set</label>
-        <label class="option"><input type="radio" name="q9" value="D"> D. Singleton set</label>
+        <label class="option"><input type="radio" name="q9" value="Equal"> Equal sets</label>
+        <label class="option"><input type="radio" name="q9" value="Equivalent"> Equivalent sets</label>
+        <label class="option"><input type="radio" name="q9" value="Disjoint"> Disjoint sets</label>
+        <label class="option"><input type="radio" name="q9" value="Subset"> Subsets</label>
       </div>
     </div>
 
-    <!-- Q10 -->
+    <!-- 10 -->
     <div class="question" data-q="10">
-      <div class="q-text"><span class="q-num">10</span> Which of the following sets is disjoint with <span class="math">{1, 3}</span>?</div>
+      <div class="q-text"><span class="q-num">10</span> <span class="math">L = {1, 3, 5}</span> and <span class="math">M = {2, 4, 6}</span></div>
       <div class="options">
-        <label class="option"><input type="radio" name="q10" value="A"> A. <span class="math">{1, 2}</span></label>
-        <label class="option"><input type="radio" name="q10" value="B"> B. <span class="math">{2, 4}</span></label>
-        <label class="option"><input type="radio" name="q10" value="C"> C. <span class="math">{3, 5}</span></label>
-        <label class="option"><input type="radio" name="q10" value="D"> D. <span class="math">{1, 3}</span></label>
+        <label class="option"><input type="radio" name="q10" value="Equal"> Equal sets</label>
+        <label class="option"><input type="radio" name="q10" value="Equivalent"> Equivalent sets</label>
+        <label class="option"><input type="radio" name="q10" value="Disjoint"> Disjoint sets</label>
+        <label class="option"><input type="radio" name="q10" value="Subset"> Subsets</label>
       </div>
     </div>
 
-    <!-- ===== PART II ===== -->
-    <div class="section-title"><span class="num">II</span> True or False <span style="font-size:1rem;font-weight:400;color:#475569;margin-left:0.5rem;">(1 point each)</span></div>
-
-    <!-- Q11 -->
+    <!-- 11 -->
     <div class="question" data-q="11">
-      <div class="q-text"><span class="q-num">11</span> <span class="math">{∅}</span> is an empty set.</div>
-      <div class="tf-group">
-        <label class="option"><input type="radio" name="q11" value="TRUE"> TRUE</label>
-        <label class="option"><input type="radio" name="q11" value="FALSE"> FALSE</label>
+      <div class="q-text"><span class="q-num">11</span> <span class="math">N = {1, 2}</span> and <span class="math">O = {1, 2, 3, 4}</span></div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q11" value="Equal"> Equal sets</label>
+        <label class="option"><input type="radio" name="q11" value="Equivalent"> Equivalent sets</label>
+        <label class="option"><input type="radio" name="q11" value="Disjoint"> Disjoint sets</label>
+        <label class="option"><input type="radio" name="q11" value="Subset"> Subsets</label>
       </div>
     </div>
 
-    <!-- Q12 -->
+    <!-- 12 -->
     <div class="question" data-q="12">
-      <div class="q-text"><span class="q-num">12</span> The empty set is a subset of every set.</div>
-      <div class="tf-group">
-        <label class="option"><input type="radio" name="q12" value="TRUE"> TRUE</label>
-        <label class="option"><input type="radio" name="q12" value="FALSE"> FALSE</label>
+      <div class="q-text"><span class="q-num">12</span> <span class="math">P = {x | x is an integer between 1 and 2}</span></div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q12" value="Finite"> Finite set</label>
+        <label class="option"><input type="radio" name="q12" value="Infinite"> Infinite set</label>
+        <label class="option"><input type="radio" name="q12" value="Empty"> Empty set</label>
+        <label class="option"><input type="radio" name="q12" value="Singleton"> Singleton set</label>
       </div>
     </div>
 
-    <!-- Q13 -->
+    <!-- 13 -->
     <div class="question" data-q="13">
-      <div class="q-text"><span class="q-num">13</span> <span class="math">{1, 2, 3} = {3, 2, 1}</span>.</div>
-      <div class="tf-group">
-        <label class="option"><input type="radio" name="q13" value="TRUE"> TRUE</label>
-        <label class="option"><input type="radio" name="q13" value="FALSE"> FALSE</label>
+      <div class="q-text"><span class="q-num">13</span> <span class="math">Q = {x | x is a multiple of 3}</span></div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q13" value="Finite"> Finite set</label>
+        <label class="option"><input type="radio" name="q13" value="Infinite"> Infinite set</label>
+        <label class="option"><input type="radio" name="q13" value="Empty"> Empty set</label>
+        <label class="option"><input type="radio" name="q13" value="Singleton"> Singleton set</label>
       </div>
     </div>
 
-    <!-- Q14 -->
+    <!-- 14 -->
     <div class="question" data-q="14">
-      <div class="q-text"><span class="q-num">14</span> The universal set contains all elements under consideration.</div>
-      <div class="tf-group">
-        <label class="option"><input type="radio" name="q14" value="TRUE"> TRUE</label>
-        <label class="option"><input type="radio" name="q14" value="FALSE"> FALSE</label>
+      <div class="q-text"><span class="q-num">14</span> <span class="math">R = {x | x is a day in a week starting with "M"}</span></div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q14" value="Finite"> Finite set</label>
+        <label class="option"><input type="radio" name="q14" value="Infinite"> Infinite set</label>
+        <label class="option"><input type="radio" name="q14" value="Empty"> Empty set</label>
+        <label class="option"><input type="radio" name="q14" value="Singleton"> Singleton set</label>
       </div>
     </div>
 
-    <!-- Q15 -->
+    <!-- 15 -->
     <div class="question" data-q="15">
-      <div class="q-text"><span class="q-num">15</span> <span class="math">n(∅) = 1</span>.</div>
-      <div class="tf-group">
-        <label class="option"><input type="radio" name="q15" value="TRUE"> TRUE</label>
-        <label class="option"><input type="radio" name="q15" value="FALSE"> FALSE</label>
+      <div class="q-text"><span class="q-num">15</span> <span class="math">S = {0, 1, 2, 3, …}</span> (whole numbers)</div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q15" value="Finite"> Finite set</label>
+        <label class="option"><input type="radio" name="q15" value="Infinite"> Infinite set</label>
+        <label class="option"><input type="radio" name="q15" value="Empty"> Empty set</label>
+        <label class="option"><input type="radio" name="q15" value="Singleton"> Singleton set</label>
       </div>
     </div>
 
-    <!-- Q16 -->
+    <!-- 16 -->
     <div class="question" data-q="16">
-      <div class="q-text"><span class="q-num">16</span> If <span class="math">A ⊆ B</span>, then every element of <span class="math">A</span> is also an element of <span class="math">B</span>.</div>
-      <div class="tf-group">
-        <label class="option"><input type="radio" name="q16" value="TRUE"> TRUE</label>
-        <label class="option"><input type="radio" name="q16" value="FALSE"> FALSE</label>
+      <div class="q-text"><span class="q-num">16</span> <span class="math">T = {x | x is a negative natural number}</span></div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q16" value="Finite"> Finite set</label>
+        <label class="option"><input type="radio" name="q16" value="Infinite"> Infinite set</label>
+        <label class="option"><input type="radio" name="q16" value="Empty"> Empty set</label>
+        <label class="option"><input type="radio" name="q16" value="Singleton"> Singleton set</label>
       </div>
     </div>
 
-    <!-- Q17 -->
+    <!-- 17 -->
     <div class="question" data-q="17">
-      <div class="q-text"><span class="q-num">17</span> <span class="math">{a, b}</span> and <span class="math">{1, 2}</span> are equal sets.</div>
-      <div class="tf-group">
-        <label class="option"><input type="radio" name="q17" value="TRUE"> TRUE</label>
-        <label class="option"><input type="radio" name="q17" value="FALSE"> FALSE</label>
+      <div class="q-text"><span class="q-num">17</span> <span class="math">U = {x | x is the capital of the Philippines}</span></div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q17" value="Finite"> Finite set</label>
+        <label class="option"><input type="radio" name="q17" value="Infinite"> Infinite set</label>
+        <label class="option"><input type="radio" name="q17" value="Empty"> Empty set</label>
+        <label class="option"><input type="radio" name="q17" value="Singleton"> Singleton set</label>
       </div>
     </div>
 
-    <!-- Q18 -->
+    <!-- 18 -->
     <div class="question" data-q="18">
-      <div class="q-text"><span class="q-num">18</span> An infinite set has a finite cardinality.</div>
-      <div class="tf-group">
-        <label class="option"><input type="radio" name="q18" value="TRUE"> TRUE</label>
-        <label class="option"><input type="radio" name="q18" value="FALSE"> FALSE</label>
+      <div class="q-text"><span class="q-num">18</span> <span class="math">V = {a, b, c, d, e}</span> and <span class="math">W = {a, b, c, d, e, f}</span></div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q18" value="Equal"> Equal sets</label>
+        <label class="option"><input type="radio" name="q18" value="Equivalent"> Equivalent sets</label>
+        <label class="option"><input type="radio" name="q18" value="Disjoint"> Disjoint sets</label>
+        <label class="option"><input type="radio" name="q18" value="Subset"> Subsets</label>
       </div>
     </div>
 
-    <!-- Q19 -->
+    <!-- 19 -->
     <div class="question" data-q="19">
-      <div class="q-text"><span class="q-num">19</span> If <span class="math">A ⊂ B</span>, then <span class="math">A</span> and <span class="math">B</span> cannot be equal.</div>
-      <div class="tf-group">
-        <label class="option"><input type="radio" name="q19" value="TRUE"> TRUE</label>
-        <label class="option"><input type="radio" name="q19" value="FALSE"> FALSE</label>
+      <div class="q-text"><span class="q-num">19</span> <span class="math">X = {2, 4, 6}</span> and <span class="math">Y = {1, 3, 5}</span></div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q19" value="Equal"> Equal sets</label>
+        <label class="option"><input type="radio" name="q19" value="Equivalent"> Equivalent sets</label>
+        <label class="option"><input type="radio" name="q19" value="Disjoint"> Disjoint sets</label>
+        <label class="option"><input type="radio" name="q19" value="Subset"> Subsets</label>
       </div>
     </div>
 
-    <!-- Q20 -->
+    <!-- 20 -->
     <div class="question" data-q="20">
-      <div class="q-text"><span class="q-num">20</span> The roster method lists all elements of a set inside curly braces.</div>
-      <div class="tf-group">
-        <label class="option"><input type="radio" name="q20" value="TRUE"> TRUE</label>
-        <label class="option"><input type="radio" name="q20" value="FALSE"> FALSE</label>
+      <div class="q-text"><span class="q-num">20</span> <span class="math">Z = {x | x is a vowel in the English alphabet}</span></div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q20" value="Finite"> Finite set</label>
+        <label class="option"><input type="radio" name="q20" value="Infinite"> Infinite set</label>
+        <label class="option"><input type="radio" name="q20" value="Empty"> Empty set</label>
+        <label class="option"><input type="radio" name="q20" value="Singleton"> Singleton set</label>
       </div>
     </div>
 
-    <!-- ===== PART III ===== -->
-    <div class="section-title"><span class="num">III</span> Identification <span style="font-size:1rem;font-weight:400;color:#475569;margin-left:0.5rem;">(1 point each)</span></div>
-
-    <!-- Q21 -->
+    <!-- 21 -->
     <div class="question" data-q="21">
-      <div class="q-text"><span class="q-num">21</span> The symbol <span class="math">∉</span> means “_________________.”</div>
-      <input type="text" class="fill-input" name="q21" placeholder="Type your answer here" autocomplete="off">
+      <div class="q-text"><span class="q-num">21</span> <span class="math">A = {x | x is a prime number between 10 and 12}</span></div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q21" value="Finite"> Finite set</label>
+        <label class="option"><input type="radio" name="q21" value="Infinite"> Infinite set</label>
+        <label class="option"><input type="radio" name="q21" value="Empty"> Empty set</label>
+        <label class="option"><input type="radio" name="q21" value="Singleton"> Singleton set</label>
+      </div>
     </div>
 
-    <!-- Q22 -->
+    <!-- 22 -->
     <div class="question" data-q="22">
-      <div class="q-text"><span class="q-num">22</span> If <span class="math">A = {x | x is a letter in "banana"}</span>, then <span class="math">n(A) = </span> _______.</div>
-      <input type="text" class="fill-input" name="q22" placeholder="Enter a number" autocomplete="off">
+      <div class="q-text"><span class="q-num">22</span> <span class="math">B = {x | x is a positive integer less than 1}</span></div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q22" value="Finite"> Finite set</label>
+        <label class="option"><input type="radio" name="q22" value="Infinite"> Infinite set</label>
+        <label class="option"><input type="radio" name="q22" value="Empty"> Empty set</label>
+        <label class="option"><input type="radio" name="q22" value="Singleton"> Singleton set</label>
+      </div>
     </div>
 
-    <!-- Q23 -->
+    <!-- 23 -->
     <div class="question" data-q="23">
-      <div class="q-text"><span class="q-num">23</span> The notation <span class="math">{x | P(x)}</span> is called _________________ notation.</div>
-      <input type="text" class="fill-input" name="q23" placeholder="Type your answer here" autocomplete="off">
+      <div class="q-text"><span class="q-num">23</span> <span class="math">C = {x | x is a real number between 0 and 1}</span></div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q23" value="Finite"> Finite set</label>
+        <label class="option"><input type="radio" name="q23" value="Infinite"> Infinite set</label>
+        <label class="option"><input type="radio" name="q23" value="Empty"> Empty set</label>
+        <label class="option"><input type="radio" name="q23" value="Singleton"> Singleton set</label>
+      </div>
     </div>
 
-    <!-- Q24 -->
+    <!-- 24 -->
     <div class="question" data-q="24">
-      <div class="q-text"><span class="q-num">24</span> If <span class="math">U = {1, 2, 3, 4, 5}</span> and <span class="math">A = {2, 4}</span>, then the elements of <span class="math">U</span> not in <span class="math">A</span> form the _________________ of <span class="math">A</span>.</div>
-      <input type="text" class="fill-input" name="q24" placeholder="Type your answer here" autocomplete="off">
+      <div class="q-text"><span class="q-num">24</span> <span class="math">D = {x | x is an even prime number}</span></div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q24" value="Finite"> Finite set</label>
+        <label class="option"><input type="radio" name="q24" value="Infinite"> Infinite set</label>
+        <label class="option"><input type="radio" name="q24" value="Empty"> Empty set</label>
+        <label class="option"><input type="radio" name="q24" value="Singleton"> Singleton set</label>
+      </div>
     </div>
 
-    <!-- Q25 -->
+    <!-- 25 -->
     <div class="question" data-q="25">
-      <div class="q-text"><span class="q-num">25</span> If <span class="math">A = {1, 2, 3}</span> and <span class="math">B = {1, 2, 3, 4, 5}</span>, then <span class="math">A ∩ B = </span> _______.</div>
-      <input type="text" class="fill-input" name="q25" placeholder="e.g. {1, 2, 3}" autocomplete="off">
+      <div class="q-text"><span class="q-num">25</span> <span class="math">E = {x | x is a month with 32 days}</span></div>
+      <div class="options">
+        <label class="option"><input type="radio" name="q25" value="Finite"> Finite set</label>
+        <label class="option"><input type="radio" name="q25" value="Infinite"> Infinite set</label>
+        <label class="option"><input type="radio" name="q25" value="Empty"> Empty set</label>
+        <label class="option"><input type="radio" name="q25" value="Singleton"> Singleton set</label>
+      </div>
     </div>
 
-    <!-- action bar -->
     <div class="action-bar">
       <div class="score-badge" id="liveProgress">0 / 25 answered</div>
       <div style="display: flex; gap: 0.8rem; flex-wrap: wrap;">
@@ -723,7 +650,6 @@
 
   </form>
 
-  <!-- RESULT PANEL -->
   <div class="result-panel" id="resultPanel">
     <div class="result-header">
       <h3>📊 Your results</h3>
@@ -749,29 +675,156 @@
 
 <script>
   (function() {
-    // ---- answer key ----
     const answerKey = {
-      // Part I: MCQ
-      1: 'C', 2: 'B', 3: 'C', 4: 'A', 5: 'B',
-      6: 'B', 7: 'C', 8: 'B', 9: 'C', 10: 'B',
-      // Part II: True/False
-      11: 'FALSE', 12: 'TRUE', 13: 'TRUE', 14: 'TRUE', 15: 'FALSE',
-      16: 'TRUE', 17: 'FALSE', 18: 'FALSE', 19: 'TRUE', 20: 'TRUE',
-      // Part III: Identification (normalized to lowercase trimmed)
-      21: 'is not an element of',   // also accept "not an element", "not in"
-      22: '3',
-      23: 'set-builder',
-      24: 'complement',
-      25: '{1, 2, 3}'                // also accept "{1,2,3}", "a", etc. — handled below
-    };
-
-    // aliases for fill-in questions
-    const answerAliases = {
-      21: ['is not an element of', 'not an element of', 'not an element', 'not in', 'is not in', 'not in set'],
-      23: ['set-builder', 'set builder', 'set-builder notation', 'set builder notation'],
-      24: ['complement', 'complement set', 'the complement', 'complement of a'],
-      25: ['{1, 2, 3}', '{1,2,3}', '{ 1, 2, 3 }', '{ 1,2,3 }', 'a', '{1,2,3}']
+      1: 'Finite',
+      2: 'Infinite',
+      3: 'Empty',
+      4: 'Singleton',
+      5: 'Infinite',
+      6: 'Finite',
+      7: 'Singleton',
+      8: 'Equal',
+      9: 'Equivalent',
+      10: 'Disjoint',
+      11: 'Subset',
+      12: 'Empty',
+      13: 'Infinite',
+      14: 'Finite',
+      15: 'Infinite',
+      16: 'Empty',
+      17: 'Singleton',
+      18: 'Subset',
+      19: 'Disjoint',
+      20: 'Finite',
+      21: 'Singleton',
+      22: 'Empty',
+      23: 'Infinite',
+      24: 'Singleton',
+      25: 'Empty'
     };
 
     const form = document.getElementById('quizForm');
-    const resultPanel = document.getElementById('resultPanel
+    const resultPanel = document.getElementById('resultPanel');
+    const liveProgress = document.getElementById('liveProgress');
+    const submitBtn = document.getElementById('submitBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const retryBtn = document.getElementById('retryBtn');
+
+    function countAnswered() {
+      let answered = 0;
+      for (let i = 1; i <= 25; i++) {
+        const selected = document.querySelector(`input[name="q${i}"]:checked`);
+        if (selected) answered++;
+      }
+      return answered;
+    }
+
+    function updateProgress() {
+      const answered = countAnswered();
+      liveProgress.textContent = `${answered} / 25 answered`;
+    }
+
+    form.addEventListener('change', updateProgress);
+
+    function evaluate() {
+      const answers = {};
+      for (let i = 1; i <= 25; i++) {
+        const selected = document.querySelector(`input[name="q${i}"]:checked`);
+        answers[i] = selected ? selected.value : null;
+      }
+
+      let correct = 0;
+      let incorrect = 0;
+      let unanswered = 0;
+
+      for (let i = 1; i <= 25; i++) {
+        if (!answers[i]) unanswered++;
+        else if (answers[i] === answerKey[i]) correct++;
+        else incorrect++;
+      }
+
+      const total = 25;
+      const percent = Math.round((correct / total) * 100);
+
+      document.getElementById('finalScore').innerHTML = `${correct} <span>/ ${total}</span>`;
+      document.getElementById('statCorrect').textContent = correct;
+      document.getElementById('statIncorrect').textContent = incorrect;
+      document.getElementById('statUnanswered').textContent = unanswered;
+      document.getElementById('statPercent').textContent = `${percent}%`;
+
+      const reviewList = document.getElementById('reviewList');
+      reviewList.innerHTML = '';
+
+      for (let i = 1; i <= 25; i++) {
+        const userAns = answers[i];
+        const correctAns = answerKey[i];
+        const status = !userAns ? 'unanswered' : (userAns === correctAns ? 'correct' : 'incorrect');
+        const statusLabel = status === 'correct' ? '✓ Correct' : status === 'incorrect' ? '✗ Incorrect' : '— Unanswered';
+        const userDisplay = userAns ? userAns : 'No answer';
+        const correctDisplay = status === 'correct' ? '' : ` | Correct: <em>${correctAns}</em>`;
+
+        const item = document.createElement('div');
+        item.className = 'review-item';
+        item.innerHTML = `
+          <span class="q-id">Q${i}</span>
+          <span class="your-answer">Your answer: <em>${userDisplay}</em>${correctDisplay}</span>
+          <span class="status ${status}">${statusLabel}</span>
+        `;
+        reviewList.appendChild(item);
+      }
+
+      document.querySelectorAll('.question').forEach((qEl, idx) => {
+        const qNum = idx + 1;
+        qEl.classList.remove('correct-highlight', 'incorrect-highlight', 'unanswered-highlight');
+        const userAns = answers[qNum];
+        const correctAns = answerKey[qNum];
+
+        if (!userAns) qEl.classList.add('unanswered-highlight');
+        else if (userAns === correctAns) qEl.classList.add('correct-highlight');
+        else qEl.classList.add('incorrect-highlight');
+
+        const oldNote = qEl.querySelector('.correct-answer-note');
+        if (oldNote) oldNote.remove();
+
+        if (userAns && userAns !== correctAns) {
+          const note = document.createElement('div');
+          note.className = 'correct-answer-note incorrect';
+          note.textContent = `Correct answer: ${correctAns}`;
+          qEl.appendChild(note);
+        } else if (!userAns) {
+          const note = document.createElement('div');
+          note.className = 'correct-answer-note unanswered';
+          note.textContent = `Correct answer: ${correctAns}`;
+          qEl.appendChild(note);
+        }
+      });
+
+      resultPanel.classList.add('show');
+      resultPanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      evaluate();
+    });
+
+    function resetQuiz() {
+      form.reset();
+      document.querySelectorAll('.question').forEach(qEl => {
+        qEl.classList.remove('correct-highlight', 'incorrect-highlight', 'unanswered-highlight');
+        const note = qEl.querySelector('.correct-answer-note');
+        if (note) note.remove();
+      });
+      resultPanel.classList.remove('show');
+      updateProgress();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    resetBtn.addEventListener('click', resetQuiz);
+    retryBtn.addEventListener('click', resetQuiz);
+
+    updateProgress();
+  })();
+</script>
+</body>
+</html>
